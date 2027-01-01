@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Racikin</title>
+<meta name="claude:search" content="Aplikasi edit video untuk affiliator, mirip editor video di HP. Orang mengunggah video mentah dari perangkat, lalu aplikasi memotong jeda dan menyusun video jualan otomatis. Ada timeline, voice over, subtitle, teks, musik, transisi, warna, dan ekspor MP4. Tampilan putih dengan merah dan kuning.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f0431e'/%3E%3Cpath d='M12 9l11 7-11 7z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap">
+<style>
+:root{color-scheme:light;--ink:#1b1614;--red:#f0431e;--yel:#ffd24a;--soft:#f4f2ef;--line:#e5e0da;--mute:#655d58}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}body{margin:0;background:#fff;color:var(--ink);font:500 16px/1.45 'Plus Jakarta Sans',system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+h1,h2,p{margin:0}h1{font-size:clamp(30px,7vw,44px);line-height:1.08;font-weight:800;letter-spacing:-.03em}h2{font-size:17px;font-weight:800;letter-spacing:-.01em}
+button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0}button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid #2f6fed;outline-offset:2px}
+input:not([type=range],[type=checkbox],[type=file]),textarea{width:100%;min-height:48px;border:2px solid var(--line);border-radius:14px;padding:10px 14px;background:#fff}
+textarea{display:block;resize:vertical;line-height:1.45}input:focus,textarea:focus{border-color:var(--ink);outline:0}
+input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--ink)}input[type=checkbox]{width:22px;height:22px;margin:0;accent-color:var(--ink);flex:none}
+.btn{min-height:48px;padding:10px 18px;border-radius:14px;background:var(--soft);font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center}
+.btn.red{background:var(--red);font-weight:800}.btn.ink{background:var(--ink);color:#fff}.btn.big{width:100%;min-height:58px;font-size:18px;border-radius:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{min-height:44px;padding:8px 14px;border:2px solid var(--line);border-radius:12px;font-weight:700;font-size:15px;background:#fff}.chips button[aria-pressed=true]{background:var(--yel);border-color:var(--ink)}
+.mute{color:var(--mute);font-size:15px}.stack{display:grid;gap:12px}.row{display:flex;align-items:center;gap:10px}.grow{flex:1}.err{color:#b3260c;font-weight:600}
+label.f{display:grid;gap:6px;font-weight:700}label.r{display:grid;grid-template-columns:98px minmax(0,1fr) 62px;align-items:center;gap:10px;font-size:15px;font-weight:600}label.r output{text-align:right;font-variant-numeric:tabular-nums}label.c{display:flex;gap:10px;align-items:flex-start;min-height:32px;font-size:15px;font-weight:600}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--red)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hal{max-width:1080px;margin:0 auto;padding:14px 20px 120px}.top{display:flex;align-items:center;justify-content:space-between;min-height:48px;margin-bottom:10px}.logo{font-size:23px;font-weight:800;letter-spacing:-.04em}
+#bahan .kol{display:grid;gap:30px;margin-top:20px}@media(min-width:860px){#bahan .kol{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:start}}
+#jatuh{background:var(--red);border-radius:26px;padding:16px;display:grid;gap:12px}#jatuh.atas{outline:5px dashed var(--ink);outline-offset:-10px}#jatuh svg{width:100%;height:auto;max-height:210px;display:block}
+#jatuh .btn{background:#fff;width:100%;min-height:60px;font-size:18px;font-weight:800;border-radius:18px}
+.drv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+#daftar{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px}#daftar>div{position:relative}#daftar img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px;display:block;background:var(--soft)}
+#daftar small{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:4px}#daftar b{position:absolute;left:6px;top:6px;background:var(--ink);color:#fff;font-size:13px;border-radius:7px;padding:1px 7px}#daftar button{position:absolute;right:0;top:0;width:44px;height:44px;display:grid;place-items:start end;padding:6px}#daftar button span{width:26px;height:26px;border-radius:13px;background:#fff;display:grid;place-items:center;font-weight:800;line-height:1}
+.bawah{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px 20px calc(12px + env(safe-area-inset-bottom,0px));z-index:5}.bawah>div{max-width:1040px;margin:0 auto;display:flex;gap:10px}
+</style>
+<main id="bahan" class="hal">
+<div class="top"><div class="logo">racikin</div><button class="btn" id="lanjutkan" hidden>Lanjutkan editan</button></div>
+<h1>Video mentah jadi video jualan</h1>
+<div class="kol">
+<section class="stack">
+<div id="jatuh">
+<svg viewBox="0 0 400 190" aria-hidden="true"><g id="gl"><path d="M38 22 L43 4 L48 4 L44 22Z" fill="#ffd24a"/><rect x="28" y="20" width="34" height="12" rx="4" fill="#12403d"/><path d="M30 32H60L56 94Q56 98 52 98H38Q34 98 34 94Z" fill="#2b8079"/><path d="M51 32H60L56 94Q56 98 52 98H48Z" fill="#1d625c"/></g><g transform="rotate(-8 80 90)"><rect x="34" y="30" width="86" height="130" rx="12" fill="#b9d6e6"/><use href="#gl" x="32" y="42"/></g><g transform="rotate(6 160 95)"><rect x="112" y="36" width="86" height="130" rx="12" fill="#f7cba9"/><path d="M112 130h86v24a12 12 0 0 1-12 12h-62a12 12 0 0 1-12-12z" fill="#cf7f54"/><use href="#gl" x="110" y="42"/></g><path d="M222 96h38m-13-13 13 13-13 13" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><rect x="284" y="6" width="100" height="178" rx="16" fill="#1b1614"/><rect x="290" y="12" width="88" height="166" rx="11" fill="#f9dd97"/><use href="#gl" x="290" y="52"/><rect x="300" y="22" width="68" height="20" rx="6" fill="#fff"/><path d="M310 32h48" stroke="#1b1614" stroke-width="5" stroke-linecap="round"/><rect x="304" y="156" width="60" height="14" rx="5" fill="#1b1614"/><path d="M312 163h28" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M344 163h12" stroke="#ffd24a" stroke-width="4" stroke-linecap="round"/></svg>
+<button class="btn" id="pilih">Pilih video dari perangkat</button><input type="file" id="file" accept="video/*,.mp4,.mov,.webm,.mkv,.m4v" multiple hidden>
+</div>
+<div class="stack"><label class="f" for="link">Atau tempel link Google Drive</label><div class="drv"><input id="link" inputmode="url" autocomplete="off" placeholder="https://drive.google.com/file/d/..."><button class="btn ink" id="ambil">Ambil</button></div><p class="mute" id="drvinfo">Akses file harus "Siapa saja yang memiliki link". Beberapa link boleh sekaligus, pisahkan dengan spasi.</p></div>
+<div id="muat" class="stack" hidden><div class="bar"><i></i></div><p class="mute"></p></div>
+<p id="bgalat" class="err" role="alert" hidden></p>
+<div id="daftar"></div>
+<p class="mute">Videomu diolah di perangkat ini dan tidak dikirim ke server.</p>
+</section>
+<section class="stack" style="gap:20px">
+<label class="f" for="pnama">Nama produk<input id="pnama" maxlength="60" placeholder="Tumbler 900 ml"></label>
+<label class="f" for="pmanfaat">Kelebihannya<textarea id="pmanfaat" rows="2" maxlength="240" placeholder="dingin seharian, muat di tas, tidak bocor"></textarea></label>
+<div class="stack"><h2>Gaya video</h2><div class="chips" id="gaya"></div></div>
+<div class="stack"><h2>Durasi video</h2><div class="chips" id="target"></div></div>
+<div class="stack"><h2>Voice over</h2><div id="vsetup" class="stack"></div></div>
+</section>
+</div>
+<div class="bawah"><div><button class="btn red big" id="racik" disabled>Buat 3 video</button></div></div>
+</main>
+
+<style>
+#pilihan .kol{display:grid;gap:22px}@media(min-width:820px){#pilihan .kol{grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:48px;align-items:start}}
+#panggung{position:relative;height:min(46dvh,460px);background:var(--soft);border-radius:22px;overflow:hidden}@media(min-width:820px){#panggung{height:min(74dvh,700px)}}#panggung #kanvas{inset:0;width:100%;height:100%}
+#pmain{position:absolute;inset:0;width:100%;height:100%;display:grid;place-items:center}#pmain span{width:64px;height:64px;border-radius:32px;background:var(--ink);color:#fff;display:grid;place-items:center}#pmain svg{width:28px;height:28px;fill:currentColor}#pmain.jalan span{opacity:0}#pjam{position:absolute;left:12px;bottom:10px;background:var(--ink);color:#fff;border-radius:8px;padding:2px 9px;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
+#tigavideo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}#tigavideo button{text-align:left;font-size:13px;line-height:1.3;color:var(--mute)}#tigavideo b{display:block;font-size:15px;color:var(--ink);margin-top:6px}#tigavideo img{display:block;width:100%;aspect-ratio:9/14;object-fit:cover;border-radius:16px;background:var(--soft);border:4px solid #fff;outline:2px solid transparent}#tigavideo [aria-pressed=true] img{border-color:var(--yel);outline-color:var(--ink)}
+summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+</style>
+<main id="pilihan" class="hal" hidden>
+<div class="top"><button class="ik" id="kebahan" aria-label="Kembali ke bahan" style="margin-left:-12px"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2 class="grow" style="font-size:22px">3 video siap</h2></div>
+<div class="kol">
+<div id="panggung"><button id="pmain" aria-label="Putar"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></span></button><span id="pjam"></span></div>
+<div class="stack" style="gap:20px">
+<div id="tigavideo" role="group" aria-label="Pilih video"></div>
+<div class="stack"><div class="row"><h2 class="grow">Naskah video ini</h2><button class="btn" id="plain">Buat 3 lagi</button></div><p class="mute">Naskah yang dipilih otomatis jadi caption dan suaranya.</p><div id="pnaskah"></div></div>
+<div class="row"><p class="grow" id="psuara" style="font-weight:700"></p><button class="btn" id="prekam">Rekam suara</button></div>
+</div>
+</div>
+<div class="bawah"><div><button class="btn big" id="pedit" style="flex:1">Edit</button><button class="btn red big" id="psimpan" style="flex:2">Simpan video</button></div></div>
+</main>
+
+<style>
+#editor{height:100dvh;display:grid;grid-template:"kepala" 52px "layar" minmax(120px,1fr) "putar" 52px "garis" auto "alat" 66px "panel" minmax(150px,31dvh)/minmax(0,1fr);overflow:hidden}
+#kepala{grid-area:kepala;display:flex;align-items:center;gap:2px;padding:4px 8px}.ik{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;flex:none}.ik svg,.al svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#layar{grid-area:layar;background:var(--soft);position:relative;overflow:hidden}#kanvas{position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);object-fit:contain;display:block}
+#putar{grid-area:putar;display:grid;grid-template-columns:1fr 48px 1fr;align-items:center;padding:0 16px;font-variant-numeric:tabular-nums;font-weight:700;font-size:15px}#main{width:46px;height:46px;border-radius:23px;background:var(--ink);color:#fff;display:grid;place-items:center}#main svg{width:22px;height:22px;fill:currentColor}
+#bagi{justify-self:end;min-height:44px;font-weight:700}
+#garis{grid-area:garis;overflow-x:auto;padding:2px 16px 10px;scrollbar-width:thin}#rel{position:relative;padding-top:2px;cursor:pointer}#rel .kl{display:flex;height:50px}
+.kl button{height:50px;border:3px solid #fff;border-radius:11px;background-color:var(--soft);background-size:auto 100%;background-position:center;flex:none;overflow:hidden}.kl button[aria-pressed=true]{border-color:var(--red)}
+.tr{position:relative;height:19px;margin-top:3px;border-radius:6px;background:var(--soft);font-size:13px;line-height:19px;overflow:hidden}.tr i{position:absolute;top:0;bottom:0;border-radius:6px;font-style:normal;font-weight:700;padding:0 6px;white-space:nowrap;overflow:hidden;border-right:2px solid #fff}
+#jarum{position:absolute;top:0;bottom:0;width:3px;margin-left:-1.5px;background:var(--ink);border-radius:2px;pointer-events:none}
+#alat{grid-area:alat;display:flex;gap:2px;overflow-x:auto;padding:2px 8px;border-top:1px solid var(--line);scrollbar-width:none}.al{flex:1 0 76px;height:60px;border-radius:14px;font-size:13px;font-weight:700;display:grid;place-items:center;align-content:center;gap:2px}.al[aria-pressed=true]{background:var(--yel)}
+#panel{grid-area:panel;overflow-y:auto;padding:12px 16px 24px;border-top:1px solid var(--line);display:grid;gap:14px;align-content:start}
+.sb{display:grid;grid-template-columns:62px minmax(0,1fr) 44px;gap:8px;align-items:center}.sb>button:first-child{font-weight:700;font-size:14px;min-height:44px;text-align:left;font-variant-numeric:tabular-nums}
+.su{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px}.su>div{display:flex;border:2px solid var(--line);border-radius:14px;overflow:hidden}.su>div.on{background:var(--yel);border-color:var(--ink)}.su button{min-height:54px}.su button:first-child{flex:1;text-align:left;padding:6px 4px 6px 12px;font-weight:800;line-height:1.2}.su small{display:block;font-weight:500;font-size:13px}.su button+button{width:42px;display:grid;place-items:center}.su svg{width:18px;height:18px;fill:currentColor}
+.tiga{display:grid;gap:8px}.tiga>div{border:2px solid var(--line);border-radius:16px;overflow:hidden}.tiga>div.on{background:var(--yel);border-color:var(--ink)}.tiga button{display:block;width:100%;text-align:left;padding:11px 14px;font-size:15px;line-height:1.4;white-space:pre-line}.tiga b{display:block;font-weight:800}
+fieldset{border:2px solid var(--line);border-radius:18px;padding:14px;margin:0;display:grid;gap:12px}legend{font-weight:800;padding:0 6px}
+#rek{width:76px;height:76px;border:5px solid var(--ink);border-radius:38px;display:grid;place-items:center;margin:0 auto}#rek i{width:54px;height:54px;border-radius:27px;background:var(--red)}#rek.on i{width:28px;height:28px;border-radius:7px}
+@media(min-width:900px){#editor{grid-template:"kepala kepala" 56px "layar alat" 132px "layar panel" minmax(0,1fr) "putar panel" 56px "garis panel" auto/minmax(0,1fr) 430px}#alat{border:0;border-left:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:4px 12px}#panel{border:0;border-left:1px solid var(--line);padding:16px 20px 40px}}
+</style>
+<main id="editor" hidden>
+<div id="kepala"><button class="ik" id="kembali" aria-label="Kembali"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2 class="grow" id="judul" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></h2><button class="ik" id="urung" aria-label="Urungkan"><svg viewBox="0 0 24 24"><path d="M9 7l-5 5 5 5M4 12h11a5 5 0 0 1 0 9"/></svg></button><button class="ik" id="ulang" aria-label="Ulangi"><svg viewBox="0 0 24 24"><path d="M15 7l5 5-5 5M20 12H9a5 5 0 0 0 0 9"/></svg></button><button class="btn ink" id="lanjut" style="min-height:44px;margin-left:6px">Simpan</button></div>
+<div id="layar"><canvas id="kanvas" width="540" height="960" aria-label="Pratinjau video"></canvas></div>
+<div id="putar"><span id="jam">0:00</span><button id="main" aria-label="Putar"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></button><button id="bagi">Bagi di sini</button></div>
+<div id="garis"><div id="rel"><div class="kl"></div><div class="tr" id="tteks"></div><div class="tr" id="tvo"></div><div class="tr" id="tmus"></div><div id="jarum"></div></div></div>
+<div id="alat"></div>
+<div id="panel"></div>
+</main>
+
+<style>
+#ekspor .kol{display:grid;gap:26px;margin-top:8px}@media(min-width:760px){#ekspor .kol{grid-template-columns:320px minmax(0,1fr);gap:44px}}#hasil{width:100%;max-height:62dvh;border-radius:20px;background:#000;display:block}#sampul{width:100%;max-width:320px;max-height:56dvh;object-fit:contain;object-position:left top;border-radius:20px;display:block}
+#pesan{position:fixed;left:16px;right:16px;top:60px;margin:0 auto;max-width:440px;background:var(--ink);color:#fff;border-radius:14px;padding:13px 18px;font-weight:600;z-index:20;text-align:center}
+#tunggu{position:fixed;inset:0;background:#fff;z-index:30;display:grid;place-items:center;padding:28px}#tunggu>div{width:min(420px,100%);display:grid;gap:16px}#tunggu h2{font-size:28px}
+</style>
+<main id="ekspor" class="hal" hidden>
+<div class="top"><button class="ik" id="keeditor" aria-label="Kembali" style="margin-left:-12px"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2 class="grow">Siap upload</h2></div>
+<div class="kol">
+<div class="stack"><canvas id="sampul"></canvas><video id="hasil" controls playsinline hidden></video><button class="btn" id="simpansampul">Simpan gambar sampul</button></div>
+<div class="stack" style="gap:20px">
+<button class="btn red big" id="buat">Buat video</button>
+<div id="jadi" class="stack" hidden><button class="btn red big" id="bagikan">Upload ke aplikasi</button><button class="btn big" id="simpan">Download video</button><p id="infojadi" class="mute"></p><p class="mute" id="infobagi">Di HP, pilih TikTok, Shopee, Instagram, atau YouTube dari daftar yang muncul. Caption bisa ditempel setelah disalin.</p></div>
+<label class="f" for="caption">Caption<textarea id="caption" rows="7"></textarea></label>
+<div class="row" style="flex-wrap:wrap"><button class="btn ink" id="salin">Salin caption</button><button class="btn" id="editlagi">Edit videonya lagi</button></div>
+<details><summary>Pilihan caption lain</summary><div id="caption3"></div></details>
+<details><summary>Ubah kualitas</summary><div class="chips" id="mutu"></div></details>
+<p class="mute">Nyalakan tanda konten promosi atau afiliasi di aplikasi tempat kamu upload.</p>
+</div>
+</div>
+</main>
+<div id="tunggu" hidden role="dialog" aria-modal="true" aria-labelledby="tjudul"><div><h2 id="tjudul"></h2><div class="bar"><i></i></div><p class="mute" id="tinfo" aria-live="polite"></p><button class="btn" id="tbatal">Batal</button></div></div>
+<div id="pesan" role="status" hidden></div>
+<script type="importmap">{"imports":{"mediabunny":"./mediabunny.js"}}</script>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
